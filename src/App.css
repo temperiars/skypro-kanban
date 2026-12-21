@@ -51,6 +51,12 @@ body {
     background-color: #F1F1F1;
 }
 
+.main {
+    width: 100%;
+    background-color: #EAEEF6;
+    flex-grow: 1;
+}
+
 .container {
     max-width: 1260px;
     width: 100%;
@@ -777,7 +783,7 @@ body {
     padding: 0;
 }
 .header__pop-user-set {
-    display: none;
+    display: block;
     position: absolute;
     top: 61px;
     right: 0;
