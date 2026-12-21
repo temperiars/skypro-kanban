@@ -1,16 +1,22 @@
+import {
+  SPopUser,
+  SName,
+  SMail,
+  SThemeRow,
+} from './PopUser.styled'
+import { SExitBtn } from '../Button/Button.styled'
+
 function PopUser() {
   return (
-    <div className="header__pop-user-set pop-user-set" id="user-set-target">
-      <p className="pop-user-set__name">Ivan Ivanov</p>
-      <p className="pop-user-set__mail">ivan.ivanov@gmail.com</p>
-      <div className="pop-user-set__theme">
+    <SPopUser>
+      <SName>Ivan Ivanov</SName>
+      <SMail>ivan.ivanov@gmail.com</SMail>
+      <SThemeRow>
         <p>Темная тема</p>
-        <input type="checkbox" className="checkbox" name="checkbox" />
-      </div>
-      <button type="button" className="_hover03">
-        <a href="#popExit">Выйти</a>
-      </button>
-    </div>
+        <input type="checkbox" name="checkbox" />
+      </SThemeRow>
+      <SExitBtn type="button">Выйти</SExitBtn>
+    </SPopUser>
   )
 }
 
