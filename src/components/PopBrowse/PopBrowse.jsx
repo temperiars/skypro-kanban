@@ -12,9 +12,9 @@ function PopBrowse() {
         <div className="pop-browse__container">
           <div className="pop-browse__block">
             <h3 className="pop-browse__ttl">Карточка не найдена</h3>
-            <button className="btn-browse__close _btn-bg _hover01">
-              <Link to="/">Закрыть</Link>
-            </button>
+            <Link to="/" className="btn-browse__close _btn-bg _hover01">
+              Закрыть
+            </Link>
           </div>
         </div>
       </div>
@@ -41,11 +41,9 @@ function PopBrowse() {
             <div className="pop-browse__status status">
               <p className="status__p subttl">Статус</p>
               <div className="status__themes">
-                <div className="status__theme _hide"><p>Без статуса</p></div>
-                <div className="status__theme _gray"><p className="_gray">Нужно сделать</p></div>
-                <div className="status__theme _hide"><p>В работе</p></div>
-                <div className="status__theme _hide"><p>Тестирование</p></div>
-                <div className="status__theme _hide"><p>Готово</p></div>
+                <div className="status__theme _gray">
+                  <p className="_gray">{card.status}</p>
+                </div>
               </div>
             </div>
 
@@ -74,32 +72,32 @@ function PopBrowse() {
 
             <div className="pop-browse__btn-browse">
               <div className="btn-group">
-                <button className="btn-browse__edit _btn-bor _hover03">
-                  <a href="#">Редактировать задачу</a>
+                <button className="btn-browse__edit _btn-bor _hover03" type="button">
+                  Редактировать задачу
                 </button>
-                <button className="btn-browse__delete _btn-bor _hover03">
-                  <a href="#">Удалить задачу</a>
+                <button className="btn-browse__delete _btn-bor _hover03" type="button">
+                  Удалить задачу
                 </button>
               </div>
-              <button className="btn-browse__close _btn-bg _hover01">
-                <Link to="/">Закрыть</Link>
-              </button>
+              <Link to="/" className="btn-browse__close _btn-bg _hover01">
+                Закрыть
+              </Link>
             </div>
 
             <div className="pop-browse__btn-edit _hide">
               <div className="btn-group">
-                <button className="btn-edit__edit _btn-bg _hover01">
-                  <a href="#">Сохранить</a>
+                <button className="btn-edit__edit _btn-bg _hover01" type="button">
+                  Сохранить
                 </button>
-                <button className="btn-edit__edit _btn-bor _hover03">
-                  <a href="#">Отменить</a>
+                <button className="btn-edit__edit _btn-bor _hover03" type="button">
+                  Отменить
                 </button>
-                <button className="btn-edit__delete _btn-bor _hover03" id="btnDelete">
-                  <a href="#">Удалить задачу</a>
+                <button className="btn-edit__delete _btn-bor _hover03" id="btnDelete" type="button">
+                  Удалить задачу
                 </button>
               </div>
-              <button className="btn-edit__close _btn-bg _hover01">
-                <a href="#">Закрыть</a>
+              <button className="btn-edit__close _btn-bg _hover01" type="button">
+                Закрыть
               </button>
             </div>
           </div>

@@ -1,14 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  SWrapper,
-  SBlock,
-  STitle,
-  SForm,
-  SInput,
-  SButton,
-  SText,
-  SLink,
+  SWrapper, SBlock, STitle, SForm, SInput, SButton, SText, SLink,
 } from '../AuthForm/AuthForm.styled'
 
 function Login({ setIsAuth }) {
@@ -28,14 +21,16 @@ function Login({ setIsAuth }) {
         <STitle>Вход</STitle>
         <SForm onSubmit={handleSubmit}>
           <SInput
-            type="text"
+            type="email"
             placeholder="Эл. почта"
+            required
             value={login}
             onChange={(e) => setLogin(e.target.value)}
           />
           <SInput
             type="password"
             placeholder="Пароль"
+            required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

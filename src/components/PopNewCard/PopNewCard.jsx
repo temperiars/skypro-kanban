@@ -48,7 +48,7 @@ function PopNewCard() {
                 </div>
               </div>
             </div>
-            <button className="form-new__create _hover01" id="btnCreate">
+            <button className="form-new__create _hover01" id="btnCreate" type="button">
               Создать задачу
             </button>
           </div>
