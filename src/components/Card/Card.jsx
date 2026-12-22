@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import {
   SItem,
   SCard,
@@ -12,7 +13,7 @@ import {
   SDateText,
 } from './Card.styled'
 
-function Card({ topic, title, date }) {
+function Card({ id, topic, title, date }) {
   return (
     <SItem>
       <SCard>
@@ -20,18 +21,18 @@ function Card({ topic, title, date }) {
           <STheme $topic={topic}>
             <SThemeText $topic={topic}>{topic}</SThemeText>
           </STheme>
-          <a href="#popBrowse" target="_self">
+          <Link to={`/card/${id}`}>
             <SBtn>
               <SBtnDot />
               <SBtnDot />
               <SBtnDot />
             </SBtn>
-          </a>
+          </Link>
         </SGroup>
         <SContent>
-          <a href="#" target="_blank">
+          <Link to={`/card/${id}`}>
             <STitle>{title}</STitle>
-          </a>
+          </Link>
           <SDate>
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
               <g clipPath="url(#clip0_1_415)">

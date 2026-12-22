@@ -1,9 +1,5 @@
-import {
-  SPopUser,
-  SName,
-  SMail,
-  SThemeRow,
-} from './PopUser.styled'
+import { Link } from 'react-router-dom'
+import { SPopUser, SName, SMail, SThemeRow } from './PopUser.styled'
 import { SExitBtn } from '../Button/Button.styled'
 
 function PopUser() {
@@ -15,7 +11,7 @@ function PopUser() {
         <p>Темная тема</p>
         <input type="checkbox" name="checkbox" />
       </SThemeRow>
-      <SExitBtn type="button">Выйти</SExitBtn>
+      <SExitBtn as={Link} to="/exit">Выйти</SExitBtn>
     </SPopUser>
   )
 }
