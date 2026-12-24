@@ -13,6 +13,13 @@ import {
   SDateText,
 } from './Card.styled'
 
+const formatDate = (iso) =>
+  new Date(iso).toLocaleDateString('ru-RU', {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+  })
+
 function Card({ id, topic, title, date }) {
   return (
     <SItem>
@@ -45,7 +52,7 @@ function Card({ id, topic, title, date }) {
                 </clipPath>
               </defs>
             </svg>
-            <SDateText>{date}</SDateText>
+            <SDateText>{formatDate(date)}</SDateText>
           </SDate>
         </SContent>
       </SCard>

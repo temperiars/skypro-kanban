@@ -7,6 +7,7 @@ import { SHeader, SHeaderBlock, SLogo, SNav, SUser } from './Header.styled'
 
 function Header() {
   const [isUserOpen, setIsUserOpen] = useState(false)
+  const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
 
   const toggleUser = () => setIsUserOpen((prev) => !prev)
 
@@ -30,7 +31,7 @@ function Header() {
                 toggleUser()
               }}
             >
-              Ivan Ivanov
+              {userInfo.name || 'Ivan Ivanov'}
             </SUser>
             {isUserOpen && <PopUser />}
           </SNav>
@@ -40,4 +41,4 @@ function Header() {
   )
 }
 
-export default Header
+export default Header 
