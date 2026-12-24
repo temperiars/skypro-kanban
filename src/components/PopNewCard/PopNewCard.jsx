@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Calendar from '../Calendar/Calendar'
 
 function PopNewCard() {
@@ -7,7 +8,7 @@ function PopNewCard() {
         <div className="pop-new-card__block">
           <div className="pop-new-card__content">
             <h3 className="pop-new-card__ttl">Создание задачи</h3>
-            <a href="#" className="pop-new-card__close">&#10006;</a>
+            <Link to="/" className="pop-new-card__close">&#10006;</Link>
             <div className="pop-new-card__wrap">
               <form className="pop-new-card__form form-new" id="formNewCard" action="#">
                 <div className="form-new__block">
@@ -36,12 +37,20 @@ function PopNewCard() {
             <div className="pop-new-card__categories categories">
               <p className="categories__p subttl">Категория</p>
               <div className="categories__themes">
-                <div className="categories__theme _orange _active-category"><p className="_orange">Web Design</p></div>
-                <div className="categories__theme _green"><p className="_green">Research</p></div>
-                <div className="categories__theme _purple"><p className="_purple">Copywriting</p></div>
+                <div className="categories__theme _orange _active-category">
+                  <p className="_orange">Web Design</p>
+                </div>
+                <div className="categories__theme _green">
+                  <p className="_green">Research</p>
+                </div>
+                <div className="categories__theme _purple">
+                  <p className="_purple">Copywriting</p>
+                </div>
               </div>
             </div>
-            <button className="form-new__create _hover01" id="btnCreate">Создать задачу</button>
+            <button className="form-new__create _hover01" id="btnCreate" type="button">
+              Создать задачу
+            </button>
           </div>
         </div>
       </div>

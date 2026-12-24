@@ -9,7 +9,13 @@ function Column({ title, cards }) {
       </STitle>
       <SCards>
         {cards.map((card) => (
-          <Card key={card.id} topic={card.topic} title={card.title} date={card.date} />
+          <Card
+            key={card.id}
+            id={card.id}
+            topic={card.topic}
+            title={card.title}
+            date={card.date}
+          />
         ))}
       </SCards>
     </SColumn>

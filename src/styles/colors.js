@@ -16,6 +16,7 @@ export const colors = {
   textMuted: '#94A6BE',
   bgPopup: '#EAEEF6',
   textDark: '#333',
+  textHint: 'rgba(148, 166, 190, 0.4)',
 }
 
 export const topicThemes = {

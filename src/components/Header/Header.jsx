@@ -1,14 +1,9 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import PopUser from '../PopUser/PopUser'
 import Container from '../Container/Container'
 import { SMainNewBtn } from '../Button/Button.styled'
-import {
-  SHeader,
-  SHeaderBlock,
-  SLogo,
-  SNav,
-  SUser,
-} from './Header.styled'
+import { SHeader, SHeaderBlock, SLogo, SNav, SUser } from './Header.styled'
 
 function Header() {
   const [isUserOpen, setIsUserOpen] = useState(false)
@@ -21,11 +16,11 @@ function Header() {
         <SHeaderBlock>
           <SLogo>
             <a href="#" target="_self">
-              <img src="images/logo.png" alt="logo" />
+              <img src="/images/logo.png" alt="logo" />
             </a>
           </SLogo>
           <SNav>
-            <SMainNewBtn as="a" href="#popNewCard" id="btnMainNew">
+            <SMainNewBtn as={Link} to="/card/add" id="btnMainNew">
               Создать новую задачу
             </SMainNewBtn>
             <SUser

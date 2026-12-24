@@ -13,4 +13,7 @@ export const GlobalStyle = createGlobalStyle`
     font-family: "Roboto", Arial, Helvetica, sans-serif;
     color: ${colors.black};
   }
+  input, button, textarea {
+    font-family: inherit;
+  }
 `
