@@ -1,27 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useTasks } from '../../context/useTasks'
 import Column from '../Column/Column'
 import Container from '../Container/Container'
-import { fetchTasks } from '../../services/api'
 import { SMain, SMainBlock, SMainContent, SLoading } from './Main.styled'
 
 const statuses = ['Без статуса', 'Нужно сделать', 'В работе', 'Тестирование', 'Готово']
 
 function Main() {
-  const [isLoading, setIsLoading] = useState(true)
-  const [tasks, setTasks] = useState([])
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
-    const token = userInfo?.token
-
-    fetchTasks({ token })
-      .then((data) => {
-        if (data) setTasks(data)
-      })
-      .catch((err) => setError(err.message))
-      .finally(() => setIsLoading(false))
-  }, [])
+  const { tasks, isLoading, error } = useTasks()
 
   if (isLoading) return <SLoading>Данные загружаются</SLoading>
   if (error) return <SLoading>Ошибка: {error}</SLoading>

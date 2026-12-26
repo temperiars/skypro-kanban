@@ -1,7 +1,7 @@
 import AuthForm from '../AuthForm/AuthForm'
 
-function Login({ setIsAuth }) {
-  return <AuthForm setIsAuth={setIsAuth} />
+function Login() {
+  return <AuthForm />
 }
 
 export default Login

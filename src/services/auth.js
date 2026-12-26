@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { toError } from './http'
 
 const API_URL = 'https://wedev-api.sky.pro/api/user'
 
@@ -11,7 +12,7 @@ export async function signIn(userData) {
     })
     return data.data.user
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message, { cause: error })
+    throw toError(error)
   }
 }
 
@@ -28,6 +29,6 @@ export async function signUp({ name, login, password }) {
     )
     return data.data.user
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message, { cause: error })
+    throw toError(error)
   }
 }

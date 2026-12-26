@@ -1,12 +1,13 @@
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/useAuth'
 import { SOverlay, SBlock, STitle, SGroup, SYes, SNo } from './ExitPage.styled'
 
-function ExitPage({ setIsAuth }) {
+function ExitPage() {
   const navigate = useNavigate()
+  const { signOut } = useAuth()
 
   const handleExit = () => {
-    localStorage.removeItem('userInfo')
-    if (setIsAuth) setIsAuth(false)
+    signOut()
     navigate('/login')
   }
 

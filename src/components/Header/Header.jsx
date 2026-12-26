@@ -4,10 +4,11 @@ import PopUser from '../PopUser/PopUser'
 import Container from '../Container/Container'
 import { SMainNewBtn } from '../Button/Button.styled'
 import { SHeader, SHeaderBlock, SLogo, SNav, SUser } from './Header.styled'
+import { useAuth } from '../../context/useAuth'
 
 function Header() {
   const [isUserOpen, setIsUserOpen] = useState(false)
-  const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
+  const { user } = useAuth()
 
   const toggleUser = () => setIsUserOpen((prev) => !prev)
 
@@ -31,7 +32,7 @@ function Header() {
                 toggleUser()
               }}
             >
-              {userInfo.name || 'Ivan Ivanov'}
+              {user?.name || 'Ivan Ivanov'}
             </SUser>
             {isUserOpen && <PopUser />}
           </SNav>
@@ -41,4 +42,4 @@ function Header() {
   )
 }
 
-export default Header 
+export default Header
