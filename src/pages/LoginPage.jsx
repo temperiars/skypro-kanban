@@ -1,7 +1,7 @@
 import Login from '../components/Login/Login'
 
-function LoginPage({ setIsAuth }) {
-  return <Login setIsAuth={setIsAuth} />
+function LoginPage() {
+  return <Login />
 }
 
 export default LoginPage

@@ -1,21 +1,11 @@
-import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { fetchTask } from '../../services/api'
+import { useTasks } from '../../context/useTasks'
 import Calendar from '../Calendar/Calendar'
 
 function PopBrowse() {
   const { id } = useParams()
-  const [card, setCard] = useState(null)
-  const [error, setError] = useState('')
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
-    fetchTask({ token: userInfo.token, id })
-      .then((data) => setCard(data))
-      .catch((err) => setError(err.message))
-      .finally(() => setIsLoading(false))
-  }, [id])
+  const { tasks, isLoading, error } = useTasks()
+  const card = tasks.find((task) => task._id === id)
 
   if (isLoading) {
     return (
@@ -29,7 +19,22 @@ function PopBrowse() {
     )
   }
 
-  if (error || !card) {
+  if (error) {
+    return (
+      <div className="pop-browse" id="popBrowse">
+        <div className="pop-browse__container">
+          <div className="pop-browse__block">
+            <h3 className="pop-browse__ttl">Ошибка: {error}</h3>
+            <Link to="/" className="btn-browse__close _btn-bg _hover01">
+              Закрыть
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (!card) {
     return (
       <div className="pop-browse" id="popBrowse">
         <div className="pop-browse__container">
@@ -74,14 +79,14 @@ function PopBrowse() {
               <form className="pop-browse__form form-browse" id="formBrowseCard" action="#">
                 <div className="form-browse__block">
                   <label htmlFor="textArea01" className="subttl">Описание задачи</label>
-                 <textarea
-               className="form-browse__area"
-               name="text"
-               id="textArea01"
-               readOnly
-               value={card.description || ''}
-               placeholder="Введите описание задачи..."
-             ></textarea>
+                  <textarea
+                    className="form-browse__area"
+                    name="text"
+                    id="textArea01"
+                    readOnly
+                    value={card.description || ''}
+                    placeholder="Введите описание задачи..."
+                  ></textarea>
                 </div>
               </form>
               <Calendar />

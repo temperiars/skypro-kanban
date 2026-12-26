@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { signIn, signUp } from '../../services/auth'
+import { useAuth } from '../../context/useAuth'
 import {
   SWrapper, SBlock, STitle, SForm, SInput, SButton, SText, SLink, SError,
 } from './AuthForm.styled'
 
-function AuthForm({ isSignUp, setIsAuth }) {
+function AuthForm({ isSignUp }) {
   const navigate = useNavigate()
+  const { signIn, signUp } = useAuth()
   const [formData, setFormData] = useState({ name: '', login: '', password: '' })
   const [errors, setErrors] = useState({ name: false, login: false, password: false })
   const [error, setError] = useState('')
@@ -46,32 +47,23 @@ function AuthForm({ isSignUp, setIsAuth }) {
     setError('')
   }
 
-  const handleSubmit = async (e) => {
+ const handleSubmit = async (e) => {
     e.preventDefault()
     if (!validateForm()) return
 
     try {
-      const data = !isSignUp
-        ? await signIn({ login: formData.login, password: formData.password })
-        : await signUp(formData)
-
-      if (data) {
-        if (isSignUp) {
-          navigate('/login')
-          return
-        }
-        localStorage.setItem('userInfo', JSON.stringify(data))
-        if (setIsAuth) setIsAuth(true)
+      if (isSignUp) {
+        await signUp(formData)
+        navigate('/login')
+      } else {
+        await signIn({ login: formData.login, password: formData.password })
         navigate('/')
       }
-    } catch {
-  setErrors({ ...errors, login: true, password: true })
-  setError(
-    isSignUp
-      ? 'Введенные вами данные не корректны. Чтобы завершить регистрацию, заполните все поля в форме.'
-      : 'Введенные вами данные не распознаны. Проверьте свой логин и пароль и повторите попытку входа.'
-  )
-}
+    } catch (err) {
+      setErrors({ ...errors, login: true, password: true })
+      setError(err.message)
+    }
+  
 }
 
   return (
