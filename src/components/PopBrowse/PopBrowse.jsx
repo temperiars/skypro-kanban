@@ -1,12 +1,35 @@
+import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { cardList } from '../../data'
+import { fetchTask } from '../../services/api'
 import Calendar from '../Calendar/Calendar'
 
 function PopBrowse() {
   const { id } = useParams()
-  const card = cardList.find((c) => c.id === Number(id))
+  const [card, setCard] = useState(null)
+  const [error, setError] = useState('')
+  const [isLoading, setIsLoading] = useState(true)
 
-  if (!card) {
+  useEffect(() => {
+    const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
+    fetchTask({ token: userInfo.token, id })
+      .then((data) => setCard(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setIsLoading(false))
+  }, [id])
+
+  if (isLoading) {
+    return (
+      <div className="pop-browse" id="popBrowse">
+        <div className="pop-browse__container">
+          <div className="pop-browse__block">
+            <h3 className="pop-browse__ttl">Загрузка...</h3>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (error || !card) {
     return (
       <div className="pop-browse" id="popBrowse">
         <div className="pop-browse__container">
@@ -51,13 +74,14 @@ function PopBrowse() {
               <form className="pop-browse__form form-browse" id="formBrowseCard" action="#">
                 <div className="form-browse__block">
                   <label htmlFor="textArea01" className="subttl">Описание задачи</label>
-                  <textarea
-                    className="form-browse__area"
-                    name="text"
-                    id="textArea01"
-                    readOnly
-                    placeholder="Введите описание задачи..."
-                  ></textarea>
+                 <textarea
+               className="form-browse__area"
+               name="text"
+               id="textArea01"
+               readOnly
+               value={card.description || ''}
+               placeholder="Введите описание задачи..."
+             ></textarea>
                 </div>
               </form>
               <Calendar />

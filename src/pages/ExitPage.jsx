@@ -5,6 +5,7 @@ function ExitPage({ setIsAuth }) {
   const navigate = useNavigate()
 
   const handleExit = () => {
+    localStorage.removeItem('userInfo')
     if (setIsAuth) setIsAuth(false)
     navigate('/login')
   }

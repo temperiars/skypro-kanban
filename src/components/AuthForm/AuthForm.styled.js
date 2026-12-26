@@ -44,12 +44,13 @@ export const SInput = styled.input`
   min-width: 100%;
   height: 30px;
   border-radius: 8px;
-  border: 0.7px solid rgba(148, 166, 190, 0.4);
   outline: none;
   padding: 0 8px;
   font-size: 14px;
   font-family: inherit;
   margin-bottom: 0;
+  border: ${({ $error }) =>
+    $error ? `1px solid ${colors.error}` : '0.7px solid rgba(148, 166, 190, 0.4)'};
 
   &:not(:last-of-type) {
     margin-bottom: 7px;
@@ -61,6 +62,13 @@ export const SInput = styled.input`
     line-height: 21px;
     letter-spacing: -0.28px;
   }
+`
+
+export const SError = styled.p`
+  color: ${colors.error};
+  font-size: 12px;
+  margin-bottom: 10px;
+  text-align: center;
 `
 
 export const SButton = styled.button`

@@ -10,7 +10,7 @@ import NotFoundPage from '../pages/NotFoundPage'
 import PrivateRoute from './PrivateRoute'
 
 function AppRoutes() {
-  const [isAuth, setIsAuth] = useState(false)
+  const [isAuth, setIsAuth] = useState(() => Boolean(localStorage.getItem('userInfo')))
 
   return (
     <Routes>
